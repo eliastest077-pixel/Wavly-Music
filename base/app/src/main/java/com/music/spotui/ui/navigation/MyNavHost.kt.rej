@@ -1,0 +1,12 @@
+diff a/base/app/src/main/java/com/music/spotui/ui/navigation/MyNavHost.kt b/base/app/src/main/java/com/music/spotui/ui/navigation/MyNavHost.kt	(rejected hunks)
+@@ -142,6 +142,10 @@ fun MyNavHost(
+             if (isImmersive()) com.music.spotui.ui.immersive.pages.ImmersiveRecapScreen(navHostController) else com.music.spotui.ui.screens.RecapScreen(navHostController)
+         }
+ 
++        page(Routes.Wrapped.route) {
++            com.music.spotui.ui.wrapped.WrappedScreen(navHostController)
++        }
++
+         page(Routes.Friends.route) {
+             if (isImmersive()) com.music.spotui.ui.immersive.pages.ImmersiveFriendsScreen(navHostController) else com.music.spotui.ui.screens.FriendActivityScreen(navHostController)
+         }

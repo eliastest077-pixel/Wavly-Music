@@ -1,0 +1,12 @@
+diff a/base/app/src/main/java/com/music/spotui/ui/navigation/MainBottomNavigation.kt b/base/app/src/main/java/com/music/spotui/ui/navigation/MainBottomNavigation.kt	(rejected hunks)
+@@ -88,7 +88,9 @@ fun MainBottomNavigation(navController: NavHostController) {
+     // Visibility follows the screen actually shown (not flags each screen sets,
+     // which raced during transitions and left the mini player over the full one).
+     val shownRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+-    val fullScreen = shownRoute == Routes.Player.route || shownRoute == Routes.Queue.route
++    // The Wrapped story is a full-screen stage too: its own transport sits at the bottom.
++    val fullScreen = shownRoute == Routes.Player.route || shownRoute == Routes.Queue.route ||
++        shownRoute == Routes.Wrapped.route
+     val hasTrack = com.music.spotui.di.Graph.currentSongState.title.value.isNotBlank()
+     // No motion of its own: the bar sits above the pages, so sliding it while the
+     // player rises (or collapses behind it) made one gesture look like two.

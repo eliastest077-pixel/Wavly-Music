@@ -1,0 +1,12 @@
+diff a/base/app/src/main/java/com/music/spotui/ui/screens/DiscoverScreens.kt b/base/app/src/main/java/com/music/spotui/ui/screens/DiscoverScreens.kt	(rejected hunks)
+@@ -263,6 +263,10 @@ fun RecapScreen(navController: NavController) {
+     var tab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
+     Column(Modifier.fillMaxSize().background(Background).statusBarsPadding()) {
+         ScreenHeader(stringResource(R.string.recap_title), navController)
++        com.music.spotui.ui.wrapped.WrappedEntryCard(
++            onClick = { navController.navigate(com.music.spotui.ui.navigation.Routes.Wrapped.route) },
++            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
++        )
+         StatsTabs(tab) { tab = it }
+         if (tab == 0) SpotifyStatsTab(navController) else LazyColumn(contentPadding = PaddingValues(bottom = com.music.spotui.ui.components.bottomBarsSpace())) {
+             item {

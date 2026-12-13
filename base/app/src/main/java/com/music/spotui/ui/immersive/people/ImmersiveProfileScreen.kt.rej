@@ -1,0 +1,14 @@
+diff a/base/app/src/main/java/com/music/spotui/ui/immersive/people/ImmersiveProfileScreen.kt b/base/app/src/main/java/com/music/spotui/ui/immersive/people/ImmersiveProfileScreen.kt	(rejected hunks)
+@@ -166,6 +166,12 @@ fun ImmersiveProfileScreen(navController: NavController, userId: String, userNam
+                                     onClick = { navController.navigate(com.music.spotui.ui.navigation.Routes.Recap.route) },
+                                 )
+                                 Spacer(Modifier.height(10.dp))
++                                ImmersiveButton(
++                                    text = stringResource(R.string.wrapped_open),
++                                    modifier = Modifier.widthIn(min = 170.dp),
++                                    onClick = { navController.navigate(com.music.spotui.ui.navigation.Routes.Wrapped.route) },
++                                )
++                                Spacer(Modifier.height(10.dp))
+                                 ImmersiveButton(
+                                     text = stringResource(R.string.extensions_title),
+                                     modifier = Modifier.widthIn(min = 170.dp),

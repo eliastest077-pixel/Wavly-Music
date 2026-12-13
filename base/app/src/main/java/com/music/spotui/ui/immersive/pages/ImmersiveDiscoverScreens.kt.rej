@@ -1,0 +1,14 @@
+diff a/base/app/src/main/java/com/music/spotui/ui/immersive/pages/ImmersiveDiscoverScreens.kt b/base/app/src/main/java/com/music/spotui/ui/immersive/pages/ImmersiveDiscoverScreens.kt	(rejected hunks)
+@@ -208,6 +208,12 @@ fun ImmersiveRecapScreen(navController: NavController) {
+     }
+     val recap = loaded ?: ListenHistory.Recap(0, 0, emptyMap(), emptyList(), emptyList(), emptyList())
+     ImmersivePage(title = stringResource(R.string.recap_title), onBack = { navController.popBackStack() }) {
++        item(key = "wrapped") {
++            com.music.spotui.ui.wrapped.WrappedEntryCard(
++                onClick = { navController.navigate(com.music.spotui.ui.navigation.Routes.Wrapped.route) },
++                modifier = Modifier.padding(horizontal = Immersive.Gutter, vertical = 6.dp),
++            )
++        }
+         item(key = "tabs") {
+             ImmersiveSegmentedControl(
+                 options = listOf(stringResource(R.string.stats_tab_spotify), stringResource(R.string.stats_tab_phone)),
